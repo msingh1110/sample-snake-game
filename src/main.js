@@ -16,6 +16,26 @@ const directionButtons = document.querySelectorAll("[data-direction]");
 
 let state = createGameState();
 
+function findSegment(index, x, y) {
+  const segment = state.snake[index];
+  return segment && segment.x === x && segment.y === y;
+}
+
+function applySnakeShape(cell, x, y, snakeIndex) {
+  const hasTop = findSegment(snakeIndex - 1, x, y - 1) || findSegment(snakeIndex + 1, x, y - 1);
+  const hasRight =
+    findSegment(snakeIndex - 1, x + 1, y) || findSegment(snakeIndex + 1, x + 1, y);
+  const hasBottom =
+    findSegment(snakeIndex - 1, x, y + 1) || findSegment(snakeIndex + 1, x, y + 1);
+  const hasLeft =
+    findSegment(snakeIndex - 1, x - 1, y) || findSegment(snakeIndex + 1, x - 1, y);
+
+  cell.classList.toggle("cell--connect-top", Boolean(hasTop));
+  cell.classList.toggle("cell--connect-right", Boolean(hasRight));
+  cell.classList.toggle("cell--connect-bottom", Boolean(hasBottom));
+  cell.classList.toggle("cell--connect-left", Boolean(hasLeft));
+}
+
 function renderBoard() {
   const snakeCells = new Map(
     state.snake.map((segment, index) => [`${segment.x},${segment.y}`, index])
@@ -33,6 +53,7 @@ function renderBoard() {
 
       if (snakeIndex !== undefined) {
         cell.classList.add("cell--snake");
+        applySnakeShape(cell, x, y, snakeIndex);
 
         if (snakeIndex === 0) {
           cell.classList.add("cell--head");

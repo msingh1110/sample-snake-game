@@ -92,27 +92,75 @@ h1 {
   width: 100%;
   aspect-ratio: 1;
   grid-template-columns: repeat(16, 1fr);
-  gap: 2px;
-  padding: 2px;
-  background: var(--border);
+  gap: 0;
+  padding: 8px;
+  background: #d8cfbf;
   border-radius: 14px;
+  overflow: hidden;
 }
 
 .cell {
-  background: var(--cell);
-  border-radius: 4px;
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.04)),
+    var(--cell);
 }
 
 .cell--snake {
   background: var(--snake);
 }
 
+.cell--snake::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  border-radius: 999px;
+}
+
+.cell--connect-top::before {
+  top: -50%;
+}
+
+.cell--connect-right::before {
+  right: -50%;
+}
+
+.cell--connect-bottom::before {
+  bottom: -50%;
+}
+
+.cell--connect-left::before {
+  left: -50%;
+}
+
 .cell--head {
   background: var(--snake-head);
+  z-index: 1;
+}
+
+.cell--head::after {
+  content: "";
+  position: absolute;
+  width: 24%;
+  height: 24%;
+  top: 26%;
+  left: 54%;
+  border-radius: 999px;
+  background: rgba(255, 252, 244, 0.9);
+  box-shadow: -120% 0 0 rgba(255, 252, 244, 0.9);
 }
 
 .cell--food {
-  background: var(--food);
+  background: var(--cell);
+}
+
+.cell--food::before {
+  content: "";
+  position: absolute;
+  inset: 18%;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 35%, #d76a56, var(--food));
 }
 
 .actions {
